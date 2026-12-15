@@ -1080,99 +1080,23 @@ footer{background:var(--d2);border-top:1px solid rgba(255,255,255,.04);padding:8
     <!-- Map + Cards layout -->
     <div style="display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:start" class="rv">
 
-      <!-- Peru MAP SVG — interactive -->
-      <div style="position:relative;background:var(--d3);border:1px solid rgba(255,255,255,.05);border-radius:24px;overflow:hidden;aspect-ratio:4/3">
-        <svg viewBox="0 0 500 580" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
-          <defs>
-            <radialGradient id="mapglow1" cx="42%" cy="55%" r="12%">
-              <stop offset="0" stop-color="#FF7A00" stop-opacity=".4"/>
-              <stop offset="1" stop-color="#FF7A00" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="mapglow2" cx="38%" cy="28%" r="10%">
-              <stop offset="0" stop-color="#FF7A00" stop-opacity=".35"/>
-              <stop offset="1" stop-color="#FF7A00" stop-opacity="0"/>
-            </radialGradient>
-            <filter id="mapblur"><feGaussianBlur stdDeviation="2"/></filter>
-          </defs>
-          <!-- Ocean background -->
-          <rect width="500" height="580" fill="#040810"/>
-          <!-- Grid lines -->
-          <line x1="0" y1="145" x2="500" y2="145" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-          <line x1="0" y1="290" x2="500" y2="290" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-          <line x1="0" y1="435" x2="500" y2="435" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-          <line x1="125" y1="0" x2="125" y2="580" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-          <line x1="250" y1="0" x2="250" y2="580" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-          <line x1="375" y1="0" x2="375" y2="580" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-          <!-- Peru shape (simplified) -->
-          <path d="M175,28 L210,22 L248,30 L278,48 L295,70 L300,100 L292,128 L305,155 L315,185
-                   L308,215 L298,240 L310,268 L318,300 L312,330 L305,360 L310,395 L318,430
-                   L308,462 L292,492 L272,518 L250,538 L228,550 L206,545 L185,530 L168,510
-                   L155,484 L148,454 L155,424 L162,394 L155,362 L145,330 L138,298 L132,265
-                   L128,232 L135,200 L142,168 L136,138 L140,108 L148,78 L158,52 Z"
-            fill="#0E1220" stroke="rgba(255,122,0,.25)" stroke-width="1.2"/>
-          <!-- Andes range suggestion -->
-          <path d="M200,80 L210,60 L225,85 L238,65 L250,90 L262,70 L275,95 L285,75 L295,100"
-            stroke="rgba(255,255,255,.06)" stroke-width="1" fill="none"/>
+      <!-- Google Maps — interactive -->
+      <div class="gm-map-wrap" style="position:relative;background:var(--d3);border:1px solid rgba(255,255,255,.05);border-radius:24px;overflow:hidden;aspect-ratio:4/3">
+        <iframe class="gm-frame" src="https://www.google.com/maps?q=Estaci%C3%B3n%20de%20servicio%20Valuemi%20Carabayllo%2C%20Lima&z=14&hl=es&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Estaciones Valuemi en Google Maps" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
 
-          <!-- Glow halos under pins -->
-          <circle cx="210" cy="318" r="40" fill="url(#mapglow1)" filter="url(#mapblur)"/>
-          <circle cx="195" cy="163" r="35" fill="url(#mapglow2)" filter="url(#mapblur)"/>
-
-          <!-- LIMA / CARABAYLLO pin -->
-          <g id="pin-carabayllo" style="cursor:pointer">
-            <line x1="210" y1="298" x2="210" y2="318" stroke="#FF7A00" stroke-width="1.5" stroke-dasharray="3,2" opacity=".6"/>
-            <circle cx="210" cy="320" r="18" fill="rgba(255,122,0,.12)" stroke="rgba(255,122,0,.3)" stroke-width="1">
-              <animate attributeName="r" values="18;26;18" dur="2.5s" repeatCount="indefinite"/>
-              <animate attributeName="opacity" values="1;0.3;1" dur="2.5s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="210" cy="320" r="8" fill="rgba(255,122,0,.25)" stroke="rgba(255,122,0,.6)" stroke-width="1.5"/>
-            <circle cx="210" cy="320" r="4" fill="#FF7A00"/>
-            <!-- Label -->
-            <rect x="218" y="307" width="82" height="28" rx="6" fill="rgba(3,4,6,.85)" stroke="rgba(255,122,0,.25)" stroke-width="1"/>
-            <text x="259" y="319" font-family="Outfit,sans-serif" font-size="8" font-weight="600" fill="#FF7A00" text-anchor="middle">LIMA</text>
-            <text x="259" y="329" font-family="Outfit,sans-serif" font-size="7" fill="rgba(234,229,220,.5)" text-anchor="middle">Est. Carabayllo</text>
-          </g>
-
-          <!-- CASMA pin -->
-          <g id="pin-casma" style="cursor:pointer">
-            <line x1="195" y1="143" x2="195" y2="163" stroke="#FFB300" stroke-width="1.5" stroke-dasharray="3,2" opacity=".6"/>
-            <circle cx="195" cy="165" r="16" fill="rgba(255,179,0,.12)" stroke="rgba(255,179,0,.3)" stroke-width="1">
-              <animate attributeName="r" values="16;23;16" dur="3s" begin="0.8s" repeatCount="indefinite"/>
-              <animate attributeName="opacity" values="1;0.3;1" dur="3s" begin="0.8s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="195" cy="165" r="7" fill="rgba(255,179,0,.25)" stroke="rgba(255,179,0,.6)" stroke-width="1.5"/>
-            <circle cx="195" cy="165" r="3.5" fill="#FFB300"/>
-            <!-- Label -->
-            <rect x="204" y="153" width="74" height="28" rx="6" fill="rgba(3,4,6,.85)" stroke="rgba(255,179,0,.25)" stroke-width="1"/>
-            <text x="241" y="165" font-family="Outfit,sans-serif" font-size="8" font-weight="600" fill="#FFB300" text-anchor="middle">ÁNCASH</text>
-            <text x="241" y="175" font-family="Outfit,sans-serif" font-size="7" fill="rgba(234,229,220,.5)" text-anchor="middle">Est. Casma</text>
-          </g>
-
-          <!-- Distance line between stations -->
-          <path d="M210 302 Q200 240 195 183" stroke="rgba(255,140,0,.2)" stroke-width="1" fill="none" stroke-dasharray="4,4"/>
-
-          <!-- Compass -->
-          <circle cx="440" cy="50" r="18" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
-          <text x="440" y="36" font-family="Outfit" font-size="9" fill="rgba(255,122,0,.8)" text-anchor="middle" font-weight="600">N</text>
-          <line x1="440" y1="38" x2="440" y2="50" stroke="#FF7A00" stroke-width="1.5"/>
-          <line x1="440" y1="50" x2="440" y2="62" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
-          <line x1="428" y1="50" x2="452" y2="50" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
-
-          <!-- Scale bar -->
-          <line x1="40" y1="540" x2="100" y2="540" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
-          <line x1="40" y1="536" x2="40" y2="544" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
-          <line x1="100" y1="536" x2="100" y2="544" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
-          <text x="70" y="555" font-family="Outfit" font-size="8" fill="rgba(255,255,255,.3)" text-anchor="middle">≈ 300 km</text>
-
-          <!-- PERU label -->
-          <text x="230" y="400" font-family="Bebas Neue,sans-serif" font-size="42" fill="rgba(255,255,255,.03)" text-anchor="middle" letter-spacing="8">PERÚ</text>
-        </svg>
+        <!-- Station switcher -->
+        <div class="gm-tabs" style="position:absolute;top:16px;left:16px;z-index:3;display:flex;gap:4px;background:rgba(3,4,6,.86);backdrop-filter:blur(12px);border:1px solid rgba(255,122,0,.18);border-radius:100px;padding:4px">
+          <button type="button" class="gm-tab on" data-station="carabayllo" data-q="Estación de servicio Valuemi Carabayllo, Lima" data-z="14" data-label="Lima · Carabayllo" onclick="gmSwitch(this)" style="border:0;border-radius:100px;padding:7px 14px;font:500 10px/1 Outfit,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#FF7A00;background:rgba(255,122,0,.16);cursor:pointer">Carabayllo</button>
+          <button type="button" class="gm-tab" data-station="casma" data-q="Estación de servicio Valuemi Casma, Áncash" data-z="14" data-label="Áncash · Casma" onclick="gmSwitch(this)" style="border:0;border-radius:100px;padding:7px 14px;font:500 10px/1 Outfit,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:rgba(234,229,220,.55);background:transparent;cursor:pointer">Casma</button>
+        </div>
 
         <!-- Map overlay caption -->
-        <div style="position:absolute;bottom:20px;left:20px;background:rgba(3,4,6,.8);backdrop-filter:blur(10px);border:1px solid rgba(255,122,0,.12);border-radius:12px;padding:12px 16px">
+        <div style="position:absolute;bottom:20px;left:20px;z-index:3;background:rgba(3,4,6,.86);backdrop-filter:blur(10px);border:1px solid rgba(255,122,0,.16);border-radius:12px;padding:12px 16px;pointer-events:none">
           <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Cobertura</div>
-          <div style="font-size:13px;font-weight:500">Lima · Áncash</div>
+          <div class="gm-caption-txt" style="font-size:13px;font-weight:500">Lima · Carabayllo</div>
         </div>
+
+        <a class="gm-open" href="https://www.google.com/maps/search/?api=1&query=Estaci%C3%B3n%20de%20servicio%20Valuemi%20Carabayllo%2C%20Lima" target="_blank" rel="noopener" style="position:absolute;bottom:20px;right:20px;z-index:3;display:inline-flex;align-items:center;gap:6px;background:rgba(3,4,6,.86);backdrop-filter:blur(10px);border:1px solid rgba(255,122,0,.25);border-radius:100px;padding:9px 14px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#FF7A00;text-decoration:none">Google Maps ↗</a>
       </div>
 
       <!-- Station cards -->
@@ -3310,99 +3234,23 @@ footer{background:var(--d2);border-top:1px solid rgba(255,255,255,.04);padding:8
     <!-- Map + Cards layout -->
     <div style="display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:start" class="rv">
 
-      <!-- Peru MAP SVG — interactive -->
-      <div style="position:relative;background:var(--d3);border:1px solid rgba(255,255,255,.05);border-radius:24px;overflow:hidden;aspect-ratio:4/3">
-        <svg viewBox="0 0 500 580" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">
-          <defs>
-            <radialGradient id="mapglow1" cx="42%" cy="55%" r="12%">
-              <stop offset="0" stop-color="#FF7A00" stop-opacity=".4"/>
-              <stop offset="1" stop-color="#FF7A00" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="mapglow2" cx="38%" cy="28%" r="10%">
-              <stop offset="0" stop-color="#FF7A00" stop-opacity=".35"/>
-              <stop offset="1" stop-color="#FF7A00" stop-opacity="0"/>
-            </radialGradient>
-            <filter id="mapblur"><feGaussianBlur stdDeviation="2"/></filter>
-          </defs>
-          <!-- Ocean background -->
-          <rect width="500" height="580" fill="#040810"/>
-          <!-- Grid lines -->
-          <line x1="0" y1="145" x2="500" y2="145" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-          <line x1="0" y1="290" x2="500" y2="290" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-          <line x1="0" y1="435" x2="500" y2="435" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-          <line x1="125" y1="0" x2="125" y2="580" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-          <line x1="250" y1="0" x2="250" y2="580" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-          <line x1="375" y1="0" x2="375" y2="580" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-          <!-- Peru shape (simplified) -->
-          <path d="M175,28 L210,22 L248,30 L278,48 L295,70 L300,100 L292,128 L305,155 L315,185
-                   L308,215 L298,240 L310,268 L318,300 L312,330 L305,360 L310,395 L318,430
-                   L308,462 L292,492 L272,518 L250,538 L228,550 L206,545 L185,530 L168,510
-                   L155,484 L148,454 L155,424 L162,394 L155,362 L145,330 L138,298 L132,265
-                   L128,232 L135,200 L142,168 L136,138 L140,108 L148,78 L158,52 Z"
-            fill="#0E1220" stroke="rgba(255,122,0,.25)" stroke-width="1.2"/>
-          <!-- Andes range suggestion -->
-          <path d="M200,80 L210,60 L225,85 L238,65 L250,90 L262,70 L275,95 L285,75 L295,100"
-            stroke="rgba(255,255,255,.06)" stroke-width="1" fill="none"/>
+      <!-- Google Maps — interactive -->
+      <div class="gm-map-wrap" style="position:relative;background:var(--d3);border:1px solid rgba(255,255,255,.05);border-radius:24px;overflow:hidden;aspect-ratio:4/3">
+        <iframe class="gm-frame" src="https://www.google.com/maps?q=Estaci%C3%B3n%20de%20servicio%20Valuemi%20Carabayllo%2C%20Lima&z=14&hl=es&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Estaciones Valuemi en Google Maps" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
 
-          <!-- Glow halos under pins -->
-          <circle cx="210" cy="318" r="40" fill="url(#mapglow1)" filter="url(#mapblur)"/>
-          <circle cx="195" cy="163" r="35" fill="url(#mapglow2)" filter="url(#mapblur)"/>
-
-          <!-- LIMA / CARABAYLLO pin -->
-          <g id="pin-carabayllo" style="cursor:pointer">
-            <line x1="210" y1="298" x2="210" y2="318" stroke="#FF7A00" stroke-width="1.5" stroke-dasharray="3,2" opacity=".6"/>
-            <circle cx="210" cy="320" r="18" fill="rgba(255,122,0,.12)" stroke="rgba(255,122,0,.3)" stroke-width="1">
-              <animate attributeName="r" values="18;26;18" dur="2.5s" repeatCount="indefinite"/>
-              <animate attributeName="opacity" values="1;0.3;1" dur="2.5s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="210" cy="320" r="8" fill="rgba(255,122,0,.25)" stroke="rgba(255,122,0,.6)" stroke-width="1.5"/>
-            <circle cx="210" cy="320" r="4" fill="#FF7A00"/>
-            <!-- Label -->
-            <rect x="218" y="307" width="82" height="28" rx="6" fill="rgba(3,4,6,.85)" stroke="rgba(255,122,0,.25)" stroke-width="1"/>
-            <text x="259" y="319" font-family="Outfit,sans-serif" font-size="8" font-weight="600" fill="#FF7A00" text-anchor="middle">LIMA</text>
-            <text x="259" y="329" font-family="Outfit,sans-serif" font-size="7" fill="rgba(234,229,220,.5)" text-anchor="middle">Est. Carabayllo</text>
-          </g>
-
-          <!-- CASMA pin -->
-          <g id="pin-casma" style="cursor:pointer">
-            <line x1="195" y1="143" x2="195" y2="163" stroke="#FFB300" stroke-width="1.5" stroke-dasharray="3,2" opacity=".6"/>
-            <circle cx="195" cy="165" r="16" fill="rgba(255,179,0,.12)" stroke="rgba(255,179,0,.3)" stroke-width="1">
-              <animate attributeName="r" values="16;23;16" dur="3s" begin="0.8s" repeatCount="indefinite"/>
-              <animate attributeName="opacity" values="1;0.3;1" dur="3s" begin="0.8s" repeatCount="indefinite"/>
-            </circle>
-            <circle cx="195" cy="165" r="7" fill="rgba(255,179,0,.25)" stroke="rgba(255,179,0,.6)" stroke-width="1.5"/>
-            <circle cx="195" cy="165" r="3.5" fill="#FFB300"/>
-            <!-- Label -->
-            <rect x="204" y="153" width="74" height="28" rx="6" fill="rgba(3,4,6,.85)" stroke="rgba(255,179,0,.25)" stroke-width="1"/>
-            <text x="241" y="165" font-family="Outfit,sans-serif" font-size="8" font-weight="600" fill="#FFB300" text-anchor="middle">ÁNCASH</text>
-            <text x="241" y="175" font-family="Outfit,sans-serif" font-size="7" fill="rgba(234,229,220,.5)" text-anchor="middle">Est. Casma</text>
-          </g>
-
-          <!-- Distance line between stations -->
-          <path d="M210 302 Q200 240 195 183" stroke="rgba(255,140,0,.2)" stroke-width="1" fill="none" stroke-dasharray="4,4"/>
-
-          <!-- Compass -->
-          <circle cx="440" cy="50" r="18" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
-          <text x="440" y="36" font-family="Outfit" font-size="9" fill="rgba(255,122,0,.8)" text-anchor="middle" font-weight="600">N</text>
-          <line x1="440" y1="38" x2="440" y2="50" stroke="#FF7A00" stroke-width="1.5"/>
-          <line x1="440" y1="50" x2="440" y2="62" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
-          <line x1="428" y1="50" x2="452" y2="50" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
-
-          <!-- Scale bar -->
-          <line x1="40" y1="540" x2="100" y2="540" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
-          <line x1="40" y1="536" x2="40" y2="544" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
-          <line x1="100" y1="536" x2="100" y2="544" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
-          <text x="70" y="555" font-family="Outfit" font-size="8" fill="rgba(255,255,255,.3)" text-anchor="middle">≈ 300 km</text>
-
-          <!-- PERU label -->
-          <text x="230" y="400" font-family="Bebas Neue,sans-serif" font-size="42" fill="rgba(255,255,255,.03)" text-anchor="middle" letter-spacing="8">PERÚ</text>
-        </svg>
+        <!-- Station switcher -->
+        <div class="gm-tabs" style="position:absolute;top:16px;left:16px;z-index:3;display:flex;gap:4px;background:rgba(3,4,6,.86);backdrop-filter:blur(12px);border:1px solid rgba(255,122,0,.18);border-radius:100px;padding:4px">
+          <button type="button" class="gm-tab on" data-station="carabayllo" data-q="Estación de servicio Valuemi Carabayllo, Lima" data-z="14" data-label="Lima · Carabayllo" onclick="gmSwitch(this)" style="border:0;border-radius:100px;padding:7px 14px;font:500 10px/1 Outfit,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#FF7A00;background:rgba(255,122,0,.16);cursor:pointer">Carabayllo</button>
+          <button type="button" class="gm-tab" data-station="casma" data-q="Estación de servicio Valuemi Casma, Áncash" data-z="14" data-label="Áncash · Casma" onclick="gmSwitch(this)" style="border:0;border-radius:100px;padding:7px 14px;font:500 10px/1 Outfit,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:rgba(234,229,220,.55);background:transparent;cursor:pointer">Casma</button>
+        </div>
 
         <!-- Map overlay caption -->
-        <div style="position:absolute;bottom:20px;left:20px;background:rgba(3,4,6,.8);backdrop-filter:blur(10px);border:1px solid rgba(255,122,0,.12);border-radius:12px;padding:12px 16px">
+        <div style="position:absolute;bottom:20px;left:20px;z-index:3;background:rgba(3,4,6,.86);backdrop-filter:blur(10px);border:1px solid rgba(255,122,0,.16);border-radius:12px;padding:12px 16px;pointer-events:none">
           <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Cobertura</div>
-          <div style="font-size:13px;font-weight:500">Lima · Áncash</div>
+          <div class="gm-caption-txt" style="font-size:13px;font-weight:500">Lima · Carabayllo</div>
         </div>
+
+        <a class="gm-open" href="https://www.google.com/maps/search/?api=1&query=Estaci%C3%B3n%20de%20servicio%20Valuemi%20Carabayllo%2C%20Lima" target="_blank" rel="noopener" style="position:absolute;bottom:20px;right:20px;z-index:3;display:inline-flex;align-items:center;gap:6px;background:rgba(3,4,6,.86);backdrop-filter:blur(10px);border:1px solid rgba(255,122,0,.25);border-radius:100px;padding:9px 14px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#FF7A00;text-decoration:none">Google Maps ↗</a>
       </div>
 
       <!-- Station cards -->
@@ -4143,6 +3991,34 @@ window.addEventListener('scroll',()=>{
     camera.aspect=nW/nH;camera.updateProjectionMatrix();renderer.setSize(nW,nH);
   });
 })();
+</script>
+
+<style>
+.gm-tab{transition:color .25s,background .25s}
+.gm-tab:hover{color:#FF7A00!important}
+.gm-open{transition:border-color .25s,background .25s}
+.gm-open:hover{border-color:rgba(255,122,0,.55);background:rgba(255,122,0,.12)}
+</style>
+
+<script>
+function gmSwitch(btn){
+  var wrap = btn.closest('.gm-map-wrap');
+  if(!wrap) return;
+  var q = btn.getAttribute('data-q');
+  var z = btn.getAttribute('data-z') || '14';
+  var frame = wrap.querySelector('.gm-frame');
+  var link = wrap.querySelector('.gm-open');
+  var cap = wrap.querySelector('.gm-caption-txt');
+  if(frame) frame.src = 'https://www.google.com/maps?q=' + encodeURIComponent(q) + '&z=' + z + '&hl=es&output=embed';
+  if(link) link.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+  if(cap) cap.textContent = btn.getAttribute('data-label') || '';
+  wrap.querySelectorAll('.gm-tab').forEach(function(b){
+    var on = b === btn;
+    b.classList.toggle('on', on);
+    b.style.color = on ? '#FF7A00' : 'rgba(234,229,220,.55)';
+    b.style.background = on ? 'rgba(255,122,0,.16)' : 'transparent';
+  });
+}
 </script>
 </body>
 </html>
